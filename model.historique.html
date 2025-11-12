@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module model.historique</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 40px;
+    background-color: #f4f7fb;
+    color: #222;
+}
+h1, h2, h3 {
+    color: #0056b3;
+}
+pre {
+    background-color: #eef3f8;
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 1px solid #d0d7de;
+    text-align: left;
+    padding: 10px;
+}
+th {
+    background-color: #0078d4;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+a {
+    color: #0078d4;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+code {
+    color: #d63384;
+}
+</style>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="model.html" class="white">model</a>.historique</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdesktop%5Cprojet%20poo-python%5Cpartie0%5Cmodel%5Chistorique.py">c:\users\etudiant\desktop\projet poo-python\partie0\model\historique.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;historique<br>
+=================<br>
+&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;la&nbsp;classe&nbsp;:class:`<a href="#Historique">Historique</a>`,&nbsp;responsable&nbsp;de&nbsp;la&nbsp;gestion<br>
+des&nbsp;traces&nbsp;d’activité&nbsp;du&nbsp;parking&nbsp;**DreamPark**.<br>
+&nbsp;<br>
+Chaque&nbsp;entrée&nbsp;ou&nbsp;sortie&nbsp;de&nbsp;véhicule,&nbsp;ainsi&nbsp;que&nbsp;les&nbsp;demandes&nbsp;de&nbsp;services<br>
+(livraison,&nbsp;entretien,&nbsp;etc.),&nbsp;sont&nbsp;enregistrées&nbsp;dans&nbsp;l’historique&nbsp;afin&nbsp;de&nbsp;:<br>
+&nbsp;&nbsp;-&nbsp;conserver&nbsp;une&nbsp;trace&nbsp;des&nbsp;opérations,<br>
+&nbsp;&nbsp;-&nbsp;produire&nbsp;des&nbsp;statistiques&nbsp;de&nbsp;fréquentation,<br>
+&nbsp;&nbsp;-&nbsp;générer&nbsp;des&nbsp;rapports&nbsp;d’activité.<br>
+&nbsp;<br>
+L’historique&nbsp;peut&nbsp;être&nbsp;exporté&nbsp;sous&nbsp;forme&nbsp;de&nbsp;fichier&nbsp;texte&nbsp;ou&nbsp;CSV<br>
+pour&nbsp;permettre&nbsp;une&nbsp;étude&nbsp;de&nbsp;marché&nbsp;ou&nbsp;une&nbsp;analyse&nbsp;de&nbsp;performance.<br>
+&nbsp;<br>
+&nbsp;<br>
+Spécification&nbsp;des&nbsp;tests<br>
+-----------------------<br>
+**Objectif&nbsp;:**&nbsp;Vérifier&nbsp;la&nbsp;journalisation&nbsp;et&nbsp;la&nbsp;persistance&nbsp;correcte&nbsp;des&nbsp;événements.<br>
+&nbsp;<br>
+|&nbsp;ID&nbsp;|&nbsp;Nom&nbsp;du&nbsp;test&nbsp;|&nbsp;Description&nbsp;|&nbsp;Résultat&nbsp;attendu&nbsp;|<br>
+|----|--------------|-------------|------------------|<br>
+|&nbsp;T21&nbsp;|&nbsp;test_ajout_evenement&nbsp;|&nbsp;Vérifie&nbsp;l’ajout&nbsp;d’un&nbsp;événement&nbsp;à&nbsp;l’historique.&nbsp;|&nbsp;Liste&nbsp;+1&nbsp;|<br>
+|&nbsp;T22&nbsp;|&nbsp;test_export_fichier&nbsp;|&nbsp;Vérifie&nbsp;que&nbsp;l’export&nbsp;crée&nbsp;bien&nbsp;un&nbsp;fichier&nbsp;CSV&nbsp;valide.&nbsp;|&nbsp;Fichier&nbsp;créé&nbsp;|<br>
+|&nbsp;T23&nbsp;|&nbsp;test_historique_vide&nbsp;|&nbsp;Vérifie&nbsp;le&nbsp;comportement&nbsp;si&nbsp;aucun&nbsp;événement&nbsp;n’a&nbsp;encore&nbsp;été&nbsp;ajouté.&nbsp;|&nbsp;Liste&nbsp;vide&nbsp;|<br>
+|&nbsp;T24&nbsp;|&nbsp;test_import_export_consistance&nbsp;|&nbsp;Vérifie&nbsp;que&nbsp;les&nbsp;données&nbsp;exportées&nbsp;peuvent&nbsp;être&nbsp;relues&nbsp;sans&nbsp;perte.&nbsp;|&nbsp;Données&nbsp;identiques&nbsp;|</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="model.historique.html#Historique">Historique</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Historique">class <strong>Historique</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Classe&nbsp;<a href="#Historique">Historique</a><br>
+=================<br>
+&nbsp;<br>
+Gère&nbsp;la&nbsp;mémoire&nbsp;des&nbsp;opérations&nbsp;réalisées&nbsp;dans&nbsp;le&nbsp;parking&nbsp;DreamPark.<br>
+&nbsp;<br>
+**Contexte&nbsp;d’utilisation&nbsp;:**<br>
+-----------------------------<br>
+-&nbsp;Lorsqu’une&nbsp;voiture&nbsp;entre&nbsp;ou&nbsp;sort&nbsp;du&nbsp;parking,&nbsp;un&nbsp;événement&nbsp;est&nbsp;enregistré.<br>
+-&nbsp;Les&nbsp;demandes&nbsp;de&nbsp;service&nbsp;ou&nbsp;de&nbsp;livraison&nbsp;peuvent&nbsp;aussi&nbsp;être&nbsp;journalisées.<br>
+-&nbsp;Le&nbsp;gestionnaire&nbsp;peut&nbsp;exporter&nbsp;l’historique&nbsp;pour&nbsp;analyse.<br>
+&nbsp;<br>
+Attributs<br>
+----------<br>
+traces&nbsp;:&nbsp;list[dict]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Liste&nbsp;des&nbsp;événements&nbsp;enregistrés,&nbsp;chaque&nbsp;élément&nbsp;contenant&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;immatriculation&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;action&nbsp;:&nbsp;str&nbsp;("entrée",&nbsp;"sortie",&nbsp;"livraison",&nbsp;etc.)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;date&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;heure&nbsp;:&nbsp;str<br>
+&nbsp;<br>
+Méthodes<br>
+---------<br>
+<a href="#Historique-ajouter_trace">ajouter_trace</a>(immatriculation,&nbsp;action)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Ajoute&nbsp;une&nbsp;nouvelle&nbsp;entrée&nbsp;dans&nbsp;l’historique.<br>
+<a href="#Historique-exporter">exporter</a>(fichier)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Exporte&nbsp;l’ensemble&nbsp;des&nbsp;traces&nbsp;dans&nbsp;un&nbsp;fichier&nbsp;CSV.<br>
+<a href="#Historique-afficher">afficher</a>()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Affiche&nbsp;toutes&nbsp;les&nbsp;entrées&nbsp;de&nbsp;l’historique&nbsp;dans&nbsp;la&nbsp;console.<br>
+&nbsp;<br>
+Exemple<br>
+--------<br>
+&gt;&gt;&gt;&nbsp;h&nbsp;=&nbsp;<a href="#Historique">Historique</a>()<br>
+&gt;&gt;&gt;&nbsp;h.<a href="#Historique-ajouter_trace">ajouter_trace</a>("AB-123-CD",&nbsp;"entrée")<br>
+&gt;&gt;&gt;&nbsp;h.<a href="#Historique-ajouter_trace">ajouter_trace</a>("AB-123-CD",&nbsp;"sortie")<br>
+&gt;&gt;&gt;&nbsp;h.<a href="#Historique-exporter">exporter</a>("historique.csv")<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Historique-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Initialise&nbsp;un&nbsp;historique&nbsp;vide.</span></dd></dl>
+
+<dl><dt><a name="Historique-afficher"><strong>afficher</strong></a>(self)</dt><dd><span class="code">Affiche&nbsp;toutes&nbsp;les&nbsp;entrées&nbsp;de&nbsp;l’historique.</span></dd></dl>
+
+<dl><dt><a name="Historique-ajouter_trace"><strong>ajouter_trace</strong></a>(self, immatriculation, action)</dt><dd><span class="code">Ajoute&nbsp;un&nbsp;enregistrement&nbsp;(entrée,&nbsp;sortie&nbsp;ou&nbsp;autre).<br>
+&nbsp;<br>
+Paramètres<br>
+-----------<br>
+immatriculation&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Numéro&nbsp;d’immatriculation&nbsp;du&nbsp;véhicule&nbsp;concerné.<br>
+action&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Type&nbsp;d’action&nbsp;(ex&nbsp;:&nbsp;"entrée",&nbsp;"sortie",&nbsp;"livraison").</span></dd></dl>
+
+<dl><dt><a name="Historique-exporter"><strong>exporter</strong></a>(self, fichier)</dt><dd><span class="code">Exporte&nbsp;les&nbsp;données&nbsp;de&nbsp;l’historique&nbsp;dans&nbsp;un&nbsp;fichier&nbsp;CSV.<br>
+&nbsp;<br>
+Paramètres<br>
+-----------<br>
+fichier&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nom&nbsp;du&nbsp;fichier&nbsp;CSV&nbsp;à&nbsp;créer.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

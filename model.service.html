@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentation - Module Service | DreamPark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Projet DreamPark — Documentation du module <code>Service</code></h1>
+
+<section>
+<h2>Auteurs</h2>
+<p>
+ <strong>annie claudia GACUTI</strong><br>
+ <strong>kady merveille MAITOVO</strong><br>
+<small>Licence 3 MIASHS — Parcours Informatique et SHS — Université Toulouse Jean-Jaurès</small>
+</p>
+</section>
+
+<p>
+Ce document présente la <strong>spécification fonctionnelle</strong> et les <strong>tests unitaires</strong>
+du module <code>Service</code> du système <strong>DreamPark</strong>.
+</p>
+
+<h2>Spécification fonctionnelle</h2>
+<p>
+Le module <strong>Service</strong> permet de gérer les services complémentaires offerts
+aux clients abonnés du parking DreamPark.  
+Chaque service possède un cycle de vie (activation, exécution, désactivation)
+et un rapport final une fois terminé.
+</p>
+
+<h3>Objectifs du module</h3>
+<ul>
+  <li>Assurer la gestion du cycle de vie des services (création → activation → désactivation).</li>
+  <li>Permettre la génération d’un rapport de prestation (entretien, livraison, etc.).</li>
+  <li>Associer chaque service à un client ou véhicule précis.</li>
+</ul>
+
+<h3>Cas d’utilisation liés</h3>
+<ul>
+  <li><strong>Livraison :</strong> un voiturier téléporte le véhicule à l’adresse du client.</li>
+  <li><strong>Entretien :</strong> la voiture est prise en charge pour nettoyage ou maintenance.</li>
+  <li><strong>Maintenance :</strong> intervention technique sur le véhicule avant restitution.</li>
+</ul>
+
+<h3>Règles métier</h3>
+<ul>
+  <li>Un service actif doit être désactivé une fois terminé.</li>
+  <li>Chaque service doit comporter un rapport après exécution.</li>
+  <li>Seuls les clients abonnés peuvent accéder à certains services premium.</li>
+</ul>
+
+<h2>Spécification des tests unitaires</h2>
+<p><strong>Objectif :</strong> Vérifier la gestion correcte du cycle de vie et des rapports de services.</p>
+
+<table class="test-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nom du test</th>
+<th>Description</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>T29</td><td>test_service_creation</td><td>Vérifie la création correcte d’un service.</td><td>Objet Service valide</td></tr>
+<tr><td>T30</td><td>test_service_activation</td><td>Vérifie que le service passe à l’état actif.</td><td>True</td></tr>
+<tr><td>T31</td><td>test_service_desactivation</td><td>Vérifie la désactivation d’un service actif.</td><td>False</td></tr>
+<tr><td>T32</td><td>test_service_rapport</td><td>Vérifie la génération correcte du rapport de service.</td><td>Texte généré</td></tr>
+</tbody>
+</table>
+
+<h2>Code source du module</h2>
+<pre><code>"""
+Module service
+==============
+
+Ce module définit la classe :class:`Service` et ses sous-classes potentielles
+(livraison, entretien, maintenance) utilisées dans le système **DreamPark**.
+
+Chaque service est lié à un client ou un véhicule et possède une période
+de validité, un état (actif/inactif), et éventuellement un rapport d’exécution.
+
+Ce module est utilisé pour la gestion des services personnalisés réservés
+aux abonnés du parking DreamPark.
+"""
+
+class Service:
+    """
+    Classe Service
+    ==============
+
+    Représente un service proposé par le parking DreamPark.
+
+    **Contexte d’utilisation :**
+    -----------------------------
+    Lorsqu’un client abonné souhaite bénéficier d’un service (livraison, entretien...),
+    une instance de :class:`Service` est créée, activée, puis clôturée à la fin
+    de la prestation.
+
+    **Sous-classes possibles :**
+    - Livraison
+    - Entretien
+    - Maintenance
+
+    Attributs
+    ----------
+    type_service : str
+        Type de service ("livraison", "entretien", "maintenance").
+    date_debut : str
+        Date de début du service.
+    date_fin : str
+        Date de fin du service.
+    actif : bool
+        Indique si le service est actuellement actif.
+    rapport : str
+        Description ou rapport de service.
+
+    Méthodes
+    ---------
+    activer()
+        Active le service.
+    desactiver()
+        Désactive le service.
+    generer_rapport(description: str)
+        Crée un rapport textuel associé à la prestation.
+
+    Exemple
+    --------
+    >>> s = Service("livraison", "2025-01-01", "2025-01-01")
+    >>> s.activer()
+    >>> s.generer_rapport("Livraison effectuée avec succès.")
+    >>> s.desactiver()
+    """
+
+    def __init__(self, type_service, date_debut, date_fin, actif=False):
+        """Initialise un service DreamPark avec ses dates et son type."""
+        self.type_service = type_service
+        self.date_debut = date_debut
+        self.date_fin = date_fin
+        self.actif = actif
+        self.rapport = ""
+
+    def activer(self):
+        """Active le service."""
+        self.actif = True
+
+    def desactiver(self):
+        """Désactive le service."""
+        self.actif = False
+
+    def generer_rapport(self, description):
+        """Génère un rapport de service."""
+        self.rapport = description
+</code></pre>
+<footer>
+    <p> Projet DreamPark — Partie 0 : Spécification fonctionnelle et tests unitaires.<br>
+    Généré le 12/11/2025 à 09:53.</p>
+</footer>
+</body>
+</html>

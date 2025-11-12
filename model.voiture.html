@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentation - Module Voiture | DreamPark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Projet DreamPark — Documentation du module <code>Voiture</code></h1>
+
+<section>
+<h2>Auteurs</h2>
+<p>
+ <strong>annie claudia GACUTI</strong><br>
+ <strong>kady merveille MAITOVO</strong><br>
+<small>Licence 3 MIASHS — Parcours Informatique et SHS — Université Toulouse Jean-Jaurès</small>
+</p>
+</section>
+
+<p>
+Ce document présente la <strong>spécification fonctionnelle</strong> et les <strong>tests unitaires</strong>
+du module <code>Voiture</code> du système <strong>DreamPark</strong>.
+</p>
+
+<h2>Spécification fonctionnelle</h2>
+<p>
+Le module <strong>Voiture</strong> décrit les véhicules entrant dans le parking.
+Il fournit les informations nécessaires à l’attribution automatique d’une place
+et à la gestion du service client associé (livraison, entretien, maintenance).
+</p>
+
+<h3>Objectifs du module</h3>
+<ul>
+  <li>Enregistrer les caractéristiques des véhicules (taille, hauteur, immatriculation).</li>
+  <li>Vérifier la compatibilité du véhicule avec les places disponibles.</li>
+  <li>Lier chaque voiture à son propriétaire (<code>Client</code>).</li>
+  <li>Permettre le suivi de l’état de stationnement.</li>
+</ul>
+
+<h3>Cas d’utilisation liés</h3>
+<ul>
+  <li><strong>Entrée du parking :</strong> La caméra détecte la plaque et les dimensions du véhicule.</li>
+  <li><strong>Attribution de place :</strong> Le système trouve une place compatible.</li>
+  <li><strong>Sortie du parking :</strong> Le véhicule est téléporté vers la borne choisie.</li>
+</ul>
+
+<h3>Règles métier</h3>
+<ul>
+  <li>Une voiture ne peut être garée que si elle respecte les dimensions maximales d’une place.</li>
+  <li>Chaque véhicule est lié à un seul client à la fois.</li>
+  <li>Les voitures d’abonnés Premium ont priorité sur les non-abonnés.</li>
+</ul>
+
+<h3>Flux d’informations</h3>
+<ol>
+  <li>La caméra capture les informations du véhicule.</li>
+  <li>Le module <code>Parking</code> interroge le module <code>Voiture</code> pour les dimensions.</li>
+  <li>Une place est attribuée ou refusée selon la compatibilité.</li>
+</ol>
+
+<h2>Spécification des tests unitaires</h2>
+<p><strong>Objectif :</strong> Vérifier la gestion des données véhicule et le lien avec le client.</p>
+
+<table class="test-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nom du test</th>
+<th>Description</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>T13</td><td>test_creation_voiture</td><td>Vérifie la création d’un véhicule avec ses dimensions.</td><td>OK</td></tr>
+<tr><td>T14</td><td>test_afficher_infos</td><td>Vérifie l’affichage formaté des informations du véhicule.</td><td>Chaîne lisible</td></tr>
+<tr><td>T15</td><td>test_est_abonne_false</td><td>Vérifie le cas d’un propriétaire non abonné.</td><td>False</td></tr>
+<tr><td>T16</td><td>test_est_abonne_true</td><td>Vérifie le cas d’un propriétaire abonné.</td><td>True</td></tr>
+</tbody>
+</table>
+
+<h2>Code source du module</h2>
+<pre><code>"""
+Module voiture
+===============
+
+Ce module définit la classe :class:`Voiture`, représentant un véhicule entrant
+dans le parking **DreamPark**.
+
+Chaque voiture est identifiée par son numéro d’immatriculation et ses dimensions
+capturées automatiquement par la caméra à l’entrée.  
+Elle est associée à un :class:`Client`, et son statut d’abonnement peut influencer
+la manière dont elle est garée ou livrée.
+
+Le module interagit avec les classes :class:`Client`, :class:`Place` et :class:`Parking`.
+"""
+
+class Voiture:
+    """
+    Classe Voiture
+    ==============
+
+    Représente un véhicule appartenant à un client du système DreamPark.
+
+    **Contexte d’utilisation :**
+    -----------------------------
+    Lorsqu’un véhicule arrive à l’entrée :
+      - La caméra détecte son immatriculation et ses dimensions.
+      - Le système détermine si le véhicule peut accéder au parking.
+      - Une place est automatiquement attribuée en fonction de la taille.
+
+    Attributs
+    ----------
+    immatriculation : str
+        Numéro d’immatriculation du véhicule.
+    longueur : float
+        Longueur du véhicule (en mètres).
+    hauteur : float
+        Hauteur du véhicule (en mètres).
+    client : Client | None
+        Référence vers le propriétaire du véhicule.
+    est_garee : bool
+        Indique si la voiture est actuellement garée.
+
+    Méthodes
+    ---------
+    est_abonne() -> bool
+        Retourne True si le propriétaire est abonné à DreamPark.
+    afficher_infos() -> str
+        Retourne les informations formatées du véhicule.
+
+    Exemple
+    --------
+    >>> v = Voiture("AB-123-CD", 4.2, 1.8)
+    >>> v.afficher_infos()
+    'Véhicule AB-123-CD (4.2m x 1.8m)'
+    """
+
+    def __init__(self, immatriculation, longueur, hauteur, client=None):
+        """Initialise une voiture avec ses dimensions et, optionnellement, son propriétaire."""
+        self.immatriculation = immatriculation
+        self.longueur = longueur
+        self.hauteur = hauteur
+        self.client = client
+        self.est_garee = False
+
+    def est_abonne(self):
+        """Retourne True si le client propriétaire est abonné à DreamPark."""
+        if self.client and hasattr(self.client, "est_abonne"):
+            return self.client.est_abonne()
+        return False
+
+    def afficher_infos(self):
+        """Affiche les informations détaillées du véhicule."""
+        return f"Véhicule {self.immatriculation} ({self.longueur}m x {self.hauteur}m)"
+</code></pre>
+<footer>
+    <p> Projet DreamPark — Partie 0 : Spécification fonctionnelle et tests unitaires.<br>
+    Généré le 12/11/2025 à 09:41.</p>
+</footer>
+</body>
+</html>

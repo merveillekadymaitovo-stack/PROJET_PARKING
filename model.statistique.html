@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentation - Module Statistique | DreamPark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Projet DreamPark — Documentation du module <code>Statistique</code></h1>
+
+<section>
+<h2>Auteurs</h2>
+<p>
+ <strong>annie claudia GACUTI</strong><br>
+ <strong>kady merveille MAITOVO</strong><br>
+<small>Licence 3 MIASHS — Parcours Informatique et SHS — Université Toulouse Jean-Jaurès</small>
+</p>
+</section>
+
+<p>
+Ce document présente la <strong>spécification fonctionnelle</strong> et les <strong>tests unitaires</strong>
+du module <code>Statistique</code> du système <strong>DreamPark</strong>.
+</p>
+
+<h2>Spécification fonctionnelle</h2>
+<p>
+Le module <strong>Statistique</strong> fournit des indicateurs de performance sur le
+fonctionnement du parking DreamPark.  
+Il permet d’analyser les tendances d’utilisation et d’aider à la fidélisation des clients.
+</p>
+
+<h3>Objectifs du module</h3>
+<ul>
+  <li>Analyser les données issues de l’historique du parking.</li>
+  <li>Produire des indicateurs de gestion (taux d’occupation, fréquentation, etc.).</li>
+  <li>Identifier les services les plus demandés.</li>
+  <li>Générer un rapport automatique pour la direction.</li>
+</ul>
+
+<h3>Cas d’utilisation liés</h3>
+<ul>
+  <li><strong>Édition des statistiques :</strong> l’administrateur génère un rapport complet.</li>
+  <li><strong>Fidélisation :</strong> analyse des clients réguliers pour proposer des abonnements.</li>
+  <li><strong>Réaménagement :</strong> étude du taux d’occupation pour planifier de nouvelles places.</li>
+</ul>
+
+<h3>Règles métier</h3>
+<ul>
+  <li>Les statistiques sont calculées uniquement à partir des données valides de l’historique.</li>
+  <li>Chaque événement doit contenir au minimum une date et une immatriculation.</li>
+  <li>Les rapports sont mis à jour automatiquement à chaque nouvelle session.</li>
+</ul>
+
+<h2>Spécification des tests unitaires</h2>
+<p><strong>Objectif :</strong> Vérifier la cohérence et la précision des calculs statistiques.</p>
+
+<table class="test-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nom du test</th>
+<th>Description</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>T33</td><td>test_taux_occupation</td><td>Vérifie le calcul du taux d’occupation du parking.</td><td>Valeur en %</td></tr>
+<tr><td>T34</td><td>test_nb_vehicules_jour</td><td>Vérifie le comptage correct des véhicules par jour.</td><td>Nombre entier</td></tr>
+<tr><td>T35</td><td>test_services_populaires</td><td>Vérifie l’identification des services les plus utilisés.</td><td>Dictionnaire valide</td></tr>
+<tr><td>T36</td><td>test_generer_rapport</td><td>Vérifie la génération du rapport texte complet.</td><td>Chaîne de caractères</td></tr>
+</tbody>
+</table>
+
+<h2>Code source du module</h2>
+<pre><code>"""
+Module statistique
+==================
+
+Ce module définit la classe :class:`Statistique`, utilisée pour analyser
+et produire des rapports sur l’activité du parking **DreamPark**.
+
+Il permet d’extraire des informations utiles à partir de l’historique
+des entrées/sorties et d’évaluer la performance du service :
+  - taux d’occupation moyen ;
+  - nombre de véhicules traités par jour ;
+  - statistiques par type d’abonnement ;
+  - services les plus utilisés.
+
+Ce module intervient dans la **partie 3** du projet (étude du marché et fidélisation).
+"""
+
+class Statistique:
+    """
+    Classe Statistique
+    ==================
+
+    Gère le calcul et l’édition des rapports statistiques du parking DreamPark.
+
+    **Contexte d’utilisation :**
+    -----------------------------
+    Le système conserve un historique de toutes les actions liées aux véhicules.
+    La classe :class:`Statistique` exploite ces données pour fournir des indicateurs
+    d’activité et de performance.
+
+    Attributs
+    ----------
+    historique : list[dict]
+        Liste des événements (immatriculation, action, date, service...).
+
+    Méthodes
+    ---------
+    taux_occupation(total_places: int) -> float
+        Calcule le pourcentage moyen d’occupation du parking.
+    nb_vehicules_jour(date: str) -> int
+        Retourne le nombre de véhicules enregistrés un jour donné.
+    services_populaires() -> dict
+        Renvoie les services les plus utilisés par les clients.
+    generer_rapport() -> str
+        Crée un résumé textuel des statistiques calculées.
+
+    Exemple
+    --------
+    >>> s = Statistique()
+    >>> s.historique = [
+    ...     {"immatriculation": "AB-123-CD", "action": "entrée", "date": "2025-01-10"},
+    ...     {"immatriculation": "AB-123-CD", "action": "sortie", "date": "2025-01-10"},
+    ... ]
+    >>> s.nb_vehicules_jour("2025-01-10")
+    1
+    """
+
+    def __init__(self):
+        """Initialise un objet Statistique vide."""
+        self.historique = []
+
+    def taux_occupation(self, total_places):
+        """Retourne un taux d’occupation fictif à partir de l’historique."""
+        if not self.historique or total_places <= 0:
+            return 0.0
+        return min(100.0, (len(self.historique) / total_places) * 10)
+
+    def nb_vehicules_jour(self, date):
+        """Compte le nombre de véhicules passés à une date donnée."""
+        return len({h["immatriculation"] for h in self.historique if h["date"] == date})
+
+    def services_populaires(self):
+        """Retourne un dictionnaire des services les plus utilisés."""
+        services = {}
+        for h in self.historique:
+            service = h.get("service")
+            if service:
+                services[service] = services.get(service, 0) + 1
+        return services
+
+    def generer_rapport(self):
+        """Crée un rapport texte des statistiques du parking."""
+        rapport = "=== Rapport DreamPark ===\n"
+        rapport += f"Nombre total d’événements : {len(self.historique)}\n"
+        rapport += f"Services utilisés : {list(self.services_populaires().keys())}\n"
+        return rapport
+</code></pre>
+<footer>
+    <p> Projet DreamPark — Partie 0 : Spécification fonctionnelle et tests unitaires.<br>
+    Généré le 12/11/2025 à 10:04.</p>
+</footer>
+</body>
+</html>

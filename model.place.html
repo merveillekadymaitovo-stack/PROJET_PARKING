@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentation - Module Place | DreamPark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Projet DreamPark — Documentation du module <code>Place</code></h1>
+
+<section>
+<h2>Auteurs</h2>
+<p>
+ <strong>annie claudia GACUTI</strong><br>
+ <strong>kady merveille MAITOVO</strong><br>
+<small>Licence 3 MIASHS — Parcours Informatique et SHS — Université Toulouse Jean-Jaurès</small>
+</p>
+</section>
+
+<p>
+Ce document présente la <strong>spécification fonctionnelle</strong> et les <strong>tests unitaires</strong>
+du module <code>Place</code> du système <strong>DreamPark</strong>.
+</p>
+
+<h2>Spécification fonctionnelle</h2>
+<p>
+Le module <strong>Place</strong> gère les emplacements physiques du parking.  
+Chaque place est identifiée par un code unique et possède des dimensions maximales
+autorisées. Le module permet de contrôler et de modifier l’état d’occupation
+des emplacements.
+</p>
+
+<h3>Objectifs du module</h3>
+<ul>
+  <li>Assurer la gestion précise de l’état (libre/occupé) de chaque place.</li>
+  <li>Garantir la compatibilité entre les dimensions de la voiture et celles de la place.</li>
+  <li>Permettre la libération automatique lors de la sortie d’un véhicule.</li>
+</ul>
+
+<h3>Cas d’utilisation liés</h3>
+<ul>
+  <li><strong>Se garer :</strong> attribuer une place libre au véhicule.</li>
+  <li><strong>Reprendre la voiture :</strong> libérer la place occupée.</li>
+  <li><strong>Statistiques :</strong> mesurer le taux d’occupation du parking.</li>
+</ul>
+
+<h3>Règles métier</h3>
+<ul>
+  <li>Une place ne peut être occupée que par un seul véhicule à la fois.</li>
+  <li>Une place libre doit répondre aux critères de dimensions du véhicule.</li>
+  <li>Les changements d’état doivent être immédiatement répercutés dans le système.</li>
+</ul>
+
+<h2>Spécification des tests unitaires</h2>
+<p><strong>Objectif :</strong> Vérifier la cohérence du comportement des méthodes de gestion des places.</p>
+
+<table class="test-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nom du test</th>
+<th>Description</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>T21</td><td>test_place_creation</td><td>Vérifie la création correcte d’une place.</td><td>Objet Place valide</td></tr>
+<tr><td>T22</td><td>test_place_occupation</td><td>Vérifie que la place devient occupée après appel de <code>occuper()</code>.</td><td>True</td></tr>
+<tr><td>T23</td><td>test_place_liberation</td><td>Vérifie que la place redevient disponible après <code>liberer()</code>.</td><td>False</td></tr>
+<tr><td>T24</td><td>test_place_disponibilite</td><td>Teste le bon fonctionnement de <code>est_disponible()</code>.</td><td>Valeur correcte</td></tr>
+</tbody>
+</table>
+
+<h2>Code source du module</h2>
+<pre><code>"""
+Module place
+============
+
+Ce module définit la classe :class:`Place`, représentant un emplacement
+de stationnement dans le parking **DreamPark**.
+
+Chaque place est identifiée par :
+  - un identifiant unique,
+  - un niveau (étage),
+  - des dimensions maximales (longueur, hauteur),
+  - et un état (libre ou occupée).
+
+Le module est utilisé par :class:`Parking` pour gérer les entrées et sorties
+de véhicules en fonction de leur taille.
+"""
+
+class Place:
+    """
+    Classe Place
+    ============
+
+    Représente une place de stationnement dans le parking DreamPark.
+
+    **Contexte d’utilisation :**
+    -----------------------------
+    Lorsqu’un véhicule arrive :
+      - Le système recherche une place libre adaptée à ses dimensions.
+      - La place est ensuite marquée comme occupée jusqu’à la sortie du véhicule.
+
+    Lorsqu’un véhicule sort :
+      - La place est libérée et redevient disponible pour un autre client.
+
+    Attributs
+    ----------
+    id : str
+        Identifiant unique de la place (ex : "A12").
+    niveau : int
+        Niveau (ou étage) du parking.
+    longueur : float
+        Longueur maximale autorisée du véhicule.
+    hauteur : float
+        Hauteur maximale autorisée du véhicule.
+    occupee : bool
+        Indique si la place est actuellement occupée.
+
+    Méthodes
+    ---------
+    est_disponible() -> bool
+        Retourne True si la place est libre.
+    occuper()
+        Marque la place comme occupée.
+    liberer()
+        Rend la place de nouveau disponible.
+
+    Exemple
+    --------
+    >>> p = Place("B12", 2, 5.0, 2.0)
+    >>> p.est_disponible()
+    True
+    >>> p.occuper()
+    >>> p.est_disponible()
+    False
+    >>> p.liberer()
+    >>> p.est_disponible()
+    True
+    """
+
+    def __init__(self, id, niveau, longueur, hauteur):
+        """Initialise une place libre avec ses caractéristiques."""
+        self.id = id
+        self.niveau = niveau
+        self.longueur = longueur
+        self.hauteur = hauteur
+        self.occupee = False
+
+    def est_disponible(self):
+        """Retourne True si la place est libre."""
+        return not self.occupee
+
+    def occuper(self):
+        """Marque la place comme occupée."""
+        self.occupee = True
+
+    def liberer(self):
+        """Libère la place et la rend disponible."""
+        self.occupee = False
+</code></pre>
+<footer>
+    <p> Projet DreamPark — Partie 0 : Spécification fonctionnelle et tests unitaires.<br>
+    Généré le 12/11/2025 à 09:49.</p>
+</footer>
+</body>
+</html>
